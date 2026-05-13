@@ -1,22 +1,22 @@
-# Cooja Simulation Dosyasi
+# Cooja Simülasyon Dosyası
 
-Hazir dosya:
+Hazır dosya:
 - `wsn_rpl_udp_base.csc`
 - `wsn_realistic_1server_8clients.csc`
 
-## Acma adimlari
-1. Cooja acik olsun (`~/contiki-ng/tools/cooja` icinden `./gradlew run`).
-2. Ust menuden `File -> Open simulation...`
-3. Su dosyalardan birini sec:
+## Açma adımları
+1. Cooja açık olsun (`~/contiki-ng/tools/cooja` içinden `./gradlew run`).
+2. Üst menüden `File -> Open simulation...`
+3. Şu dosyalardan birini seç:
    - `/mnt/c/Users/Yau/Documents/robotik/cooja/wsn_rpl_udp_base.csc`
-   - `/mnt/c/Users/Yau/Documents/robotik/cooja/wsn_realistic_1server_8clients.csc` (onerilen)
-4. Simulasyon acilinca `Start` ile calistir.
+   - `/mnt/c/Users/Yau/Documents/robotik/cooja/wsn_realistic_1server_8clients.csc` (önerilen)
+4. Simülasyon açılınca `Start` ile çalıştır.
 
-## Bos ekran durumunda
-- `Window -> Simulation` penceresini ac.
-- `Window -> Mote output` penceresini ac.
+## Boş ekran durumunda
+- `Window -> Simulation` penceresini aç.
+- `Window -> Mote output` penceresini aç.
 - Sonra `Start` bas.
 
 ## Not
-- `wsn_rpl_udp_base.csc`: Contiki'nin `rpl-udp-cooja.csc` dosyasinin basit kopyasidir.
-- `wsn_realistic_1server_8clients.csc`: Tek sunucu + sinirli istemci ve daha gerçekci radyo oranlari ile uretilmis senaryodur.
+- `wsn_rpl_udp_base.csc`: Contiki'nin `rpl-udp-cooja.csc` dosyasının basit kopyasıdır.
+- `wsn_realistic_1server_8clients.csc`: Tek sunucu + sınırlı istemci ve daha gerçekçi radyo oranları ile üretilmiş senaryodur.

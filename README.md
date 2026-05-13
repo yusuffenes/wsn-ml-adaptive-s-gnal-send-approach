@@ -1,45 +1,45 @@
-# WSN Event-Driven vs Periyodik + ML Adaptif Ornekleme Projesi
+# WSN Event-Driven vs Periyodik + ML Adaptif Örnekleme Projesi
 
-Bu proje, Kablosuz Algilayici Aglari (WSN) dersi icin asagidaki 3 stratejiyi ayni kosullarda karsilastirir:
+Bu proje, Kablosuz Algılayıcı Ağları (WSN) dersi için aşağıdaki 3 stratejiyi aynı koşullarda karşılaştırır:
 
-1. `periodic`: Sabit aralikli gonderim
-2. `event_driven`: Olay siddetine gore gonderim
-3. `adaptive_ml`: Ag durumuna gore ML modelinin aralik secmesi
+1. `periodic`: Sabit aralıklı gönderim
+2. `event_driven`: Olay şiddetine göre gönderim
+3. `adaptive_ml`: Ağ durumuna göre ML modelinin aralık seçmesi
 
-Amac: Endustriyel makine titresim izleme senaryosunda ag yukunde enerji tuketimini azaltirken paket iletim basarisini (`PDR`) ve gecikmeyi kabul edilebilir seviyede tutmak.
+Amaç: Endüstriyel makine titreşim izleme senaryosunda ağ yükünde enerji tüketimini azaltırken paket iletim başarısını (`PDR`) ve gecikmeyi kabul edilebilir seviyede tutmak.
 
-## Ozet
+## Özet
 
-- Proje, endustriyel makineden gelen titresim (ivme) verisini WSN uzerinden farkli gonderim stratejileriyle karsilastirir.
-- Sentetik ama gercekci bir titresim sinyali uretir, bunu olay siddetine cevirir ve ag kuyruk/enerji/delay etkilerini simule eder.
-- Hedef: enerji tuketimini dusururken PDR ve gecikmeyi dengede tutmak.
+- Proje, endüstriyel makineden gelen titreşim (ivme) verisini WSN üzerinden farklı gönderim stratejileriyle karşılaştırır.
+- Sentetik ama gerçekçi bir titreşim sinyali üretir, bunu olay şiddetine çevirir ve ağ kuyruk/enerji/delay etkilerini simüle eder.
+- Hedef: Enerji tüketimini düşürürken PDR ve gecikmeyi dengede tutmak.
 
-## Kullanilan Teknolojiler
+## Kullanılan Teknolojiler
 
 - Python, NumPy, pandas
 - scikit-learn (ML model), matplotlib (grafikler)
-- uv (bagimlilik yonetimi)
+- uv (bağımlılık yönetimi)
 
-## Sensor ve Gercek Hayat Senaryosu
+## Sensör ve Gerçek Hayat Senaryosu
 
-- Ana sensor: titresim/ivme sensoru (accelerometer). Secilme nedeni: makine sagligi (balans bozuklugu, yatak asinmasi, hizli gevseme) en erken titresim genligi ve degisiminde gorulur.
-- Nasil kullaniliyor: her dugum periyodik olarak titresim genligini olcer; bu projede olcum `vibration_g` kolonu ile g cinsinden temsil edilir. Ardindan iki ardarik olcum arasindaki degisimden `event_strength` uretilir.
-- Ornek senaryo: bir uretim hattinda motor yatagi izlenir. Normalde dusuk ve yavas degisen titresim vardir; arada yuk degisimi veya mekanik sorunlar titresim patlamasi yaratir. Bu anlarda event-driven ve adaptif stratejiler daha sik gonderim yaparak arizayi erken yakalar.
-- Gercek hayat kullanimi: kestirimci bakim (predictive maintenance) icin kritik anlarda daha sik veri gonderilir, stabil donemlerde enerji tasarrufu saglanir. Bu sayede WSN omru uzar ve servis disi kalma riski azalir.
+- Ana sensör: Titreşim/ivme sensörü (accelerometer). Seçilme nedeni: Makine sağlığı (balans bozukluğu, yatak aşınması, hızlı gevşeme) en erken titreşim genliği ve değişiminde görülür.
+- Nasıl kullanılıyor: Her düğüm periyodik olarak titreşim genliğini ölçer; bu projede ölçüm `vibration_g` kolonu ile g cinsinden temsil edilir. Ardından iki ardışık ölçüm arasındaki değişimden `event_strength` türetilir.
+- Örnek senaryo: Bir üretim hattında motor yatağı izlenir. Normalde düşük ve yavaş değişen titreşim vardır; arada yük değişimi veya mekanik sorunlar titreşim patlaması yaratır. Bu anlarda event-driven daha sık veri gönderir.
+- Gerçek hayat kullanımı: Kestirimci bakım (predictive maintenance) için kritik anlarda daha sık veri gönderilir, stabil dönemlerde enerji tasarrufu sağlanır. Bu sayede WSN ömrü uzar ve servis dışı kalma süreleri azalır.
 
 ## Ders Bilgisi
 
-- Ders: Kablosuz Algilayici Aglari
+- Ders: Kablosuz Algılayıcı Ağları
 - Hoca: Hasan Serdar
 
 ## 1) Gereksinimler
 
 - Windows 10/11
-- WSL2 Ubuntu (22.04 veya 24.04 onerilir)
+- WSL2 Ubuntu (22.04 veya 24.04 önerilir)
 - `uv` (Python package manager)
 - Git
 
-Istege bagli (gercek WSN logu icin):
+İsteğe bağlı (gerçek WSN logu için):
 - Contiki-NG + Cooja
 - Java 11+
 
@@ -60,91 +60,91 @@ source $HOME/.local/bin/env
 uv --version
 ```
 
-### 2.3 Projeyi ac
+### 2.3 Projeyi aç
 
 ```bash
 cd /mnt/c/Users/Yau/Documents/robotik
 ```
 
-### 2.4 Ortami olustur ve bagimliliklari kur
+### 2.4 Ortamı oluştur ve bağımlılıkları kur
 
 ```bash
 uv sync
 ```
 
-## 3) Projeyi Calistirma
+## 3) Projeyi Çalıştırma
 
-Tum adimlari tek komutla:
+Tüm adımları tek komutla:
 
 ```bash
 bash scripts/run_pipeline.sh
 ```
 
-Manuel adimlar:
+Manuel adımlar:
 
 ```bash
 uv run python scripts/train_model.py
 uv run python scripts/run_experiments.py
 ```
 
-## 4) Uretilen Ciktilar
+## 4) Üretilen Çıktılar
 
-- `outputs/models/adaptive_interval_model.joblib`: Egitilmis ML modeli
+- `outputs/models/adaptive_interval_model.joblib`: Eğitilmiş ML modeli
 - `outputs/model_metrics.txt`: MAE ve R2
-- `outputs/csv/*.csv`: Simulasyon loglari
-- `outputs/summary_metrics.csv`: Strateji karsilastirma tablosu
+- `outputs/csv/*.csv`: Simülasyon logları
+- `outputs/summary_metrics.csv`: Strateji karşılaştırma tablosu
 - `outputs/plots/*.png`: Grafikler
 - `outputs/REPORT.md`: Otomatik rapor
 
-## 5) Sunumda Kullanacagin Ana Metrikler
+## 5) Sunumda Kullanacağın Ana Metrikler
 
 - `total_energy_mj`
 - `pdr_percent`
 - `mean_delay_ms`
 - `energy_per_delivered_mj`
-- `mean_interval` (adaptif modelin gonderim davranisi)
+- `mean_interval` (adaptif modelin gönderim davranışı)
 
-## 6) Contiki/Cooja Logu Ile Entegrasyon
+## 6) Contiki/Cooja Logu İle Entegrasyon
 
-Bu repo varsayilan olarak sentetik (tekrarlanabilir) veriyle calisir. Gercek Cooja logu kullanmak istersen:
+Bu repo varsayılan olarak sentetik (tekrarlanabilir) veriyle çalışır. Gerçek Cooja logu kullanmak istersen:
 
-0. Onerilen daha gercekci senaryoyu olustur:
+0. Önerilen daha gerçekçi senaryoyu oluştur:
 
 ```bash
 uv run python scripts/make_realistic_csc.py --output cooja/wsn_realistic_1server_8clients.csc --clients 8
 ```
 
-Sonra Cooja'da `File -> Open simulation` ile bu dosyayi ac:
+Sonra Cooja'da `File -> Open simulation` ile bu dosyayı aç:
 `/mnt/c/Users/Yau/Documents/robotik/cooja/wsn_realistic_1server_8clients.csc`
 
 1. Cooja logunu `data/raw/cooja.log` olarak kaydet.
-2. Asagidaki parseri calistir (senin `ID:... [INFO: App] ...` formatini da destekler):
+2. Aşağıdaki parserı çalıştır (senin `ID:... [INFO: App] ...` formatını da destekler):
 
 ```bash
 uv run python scripts/parse_contiki_logs.py data/raw/cooja.log --output data/raw/contiki_logs.csv
 ```
 
-3. Parse edilen logdan egitim datasi uret:
+3. Parse edilen logdan eğitim datası üret:
 
 ```bash
 uv run python scripts/build_training_from_contiki.py data/raw/contiki_logs.csv --output data/processed/training_data_from_contiki.csv
 ```
 
-4. Modeli gercek Cooja verisiyle egit:
+4. Modeli gerçek Cooja verisiyle eğit:
 
 ```bash
 uv run python scripts/train_model.py --input-csv data/processed/training_data_from_contiki.csv
 ```
 
-5. Karsilastirma ve rapor:
+5. Karşılaştırma ve rapor:
 
 ```bash
 uv run python scripts/run_experiments.py
 ```
 
-Not: Cooja verisinden uretilen hedef artik daha belirsiz/gercekci oldugu icin model skoru asiri yuksek cikmayabilir; bu normaldir.
+Not: Cooja verisinden üretilen hedef artık daha belirsiz/gerçekçi olduğu için model skoru aşırı yüksek çıkmayabilir; bu normaldir.
 
-## 7) Proje Yapisi
+## 7) Proje Yapısı
 
 ```text
 .
@@ -176,13 +176,13 @@ Not: Cooja verisinden uretilen hedef artik daha belirsiz/gercekci oldugu icin mo
 - ns-3 Energy framework:
   - https://www.nsnam.org/docs/models/html/energy.html
 
-## 9) Senaryo Detayi (Endustriyel Makine Titresim Izleme)
+## 9) Senaryo Detayı (Endüstriyel Makine Titreşim İzleme)
 
-- `vibration_g`: Zamanla degisen titresim seviyesi (g). Normale yakin bir bant + periyodik drift + aralikli titresim patlamalari.
-- `event_strength`: Bir onceki adima gore titresimdeki degisimden turetilen, 0-1 araliginda olay siddeti.
-- Event-driven strateji titresim patlamalarinda daha sik gonderim yapar; adaptif ML ise ag yogunluguna gore araligi optimize eder.
+- `vibration_g`: Zamanla değişen titreşim seviyesi (g). Normale yakın bir bant + periyodik drift + aralıklı titreşim patlamaları.
+- `event_strength`: Bir önceki adıma göre titreşimdeki değişimden türetilen, 0-1 aralığında olay şiddeti.
+- Event-driven strateji titreşim patlamalarında daha sık gönderim yapar; adaptif ML ise ağ yoğunluğuna göre aralığı optimize eder.
 
-## 10) Sinirlar ve Gelistirme Fikri
+## 10) Sınırlar ve Geliştirme Fikri
 
-- Bu surumda ag davranisi sentetik modelle olusturulur.
-- Ders kapsaminda bir sonraki asama olarak Cooja loglarindan dogrudan ozellik cikarmak ve modeli o veriyle yeniden egitmek onerilir.
+- Bu sürümda ağ davranışı sentetik modelle oluşturulur.
+- Ders kapsamında bir sonraki aşama olarak Cooja loglarından doğrudan özellik çıkarmak ve modeli o veriyle yeniden eğitmek önerilir.
