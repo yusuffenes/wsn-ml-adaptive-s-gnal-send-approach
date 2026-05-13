@@ -1,0 +1,23 @@
+[project]
+name = "wsn-ml-adaptive-sampling"
+version = "0.1.0"
+description = "WSN event-driven vs periodic transmission with ML-based adaptive sampling"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.9",
+  "scikit-learn>=1.5",
+  "joblib>=1.4",
+]
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wsn_ml_adaptive"]
